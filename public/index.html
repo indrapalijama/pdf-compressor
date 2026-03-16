@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PDF Compressor — Local & Free</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <!-- Replace the h1 line in index.html with this -->
+<h1><span>PDF</span> Compressor</h1>
+      <p>100% local — files never leave your browser. No server. No cloud.</p>
+    </header>
+
+    <div class="drop-zone" id="dropZone">
+      <div class="drop-icon">📄</div>
+      <p>Drag & Drop PDF files here</p>
+      <span>or</span>
+      <label class="btn-select" for="fileInput">Select PDF Files</label>
+      <input type="file" id="fileInput" accept=".pdf" multiple hidden />
+    </div>
+
+    <div class="settings">
+      <label>Compression Level:</label>
+      <div class="level-buttons">
+        <button class="level-btn" data-level="low">🟢 Low</button>
+        <button class="level-btn active" data-level="medium">🟡 Medium</button>
+        <button class="level-btn" data-level="high">🔴 High</button>
+      </div>
+      <div class="level-desc" id="levelDesc">Balances quality and file size — recommended for most PDFs.</div>
+    </div>
+
+    <div id="fileList" class="file-list hidden"></div>
+
+    <div class="action-row hidden" id="actionRow">
+      <button id="compressBtn" class="btn-compress">⚡ Compress All</button>
+      <button id="clearBtn" class="btn-clear">🗑 Clear</button>
+    </div>
+
+    <div id="results" class="results hidden"></div>
+  </div>
+
+  <!-- pdf-lib: PDF manipulation in browser -->
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <!-- PDF.js: render PDF pages to canvas for image recompression -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
